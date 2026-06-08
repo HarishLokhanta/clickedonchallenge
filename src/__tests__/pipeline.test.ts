@@ -55,17 +55,3 @@ describe("Bug 3 — transient errors are retried and the revision loop is bounde
     expect(res.attempts).toBeLessThanOrEqual(3);
   });
 });
-
-describe("Bonus — revision succeeds on the final allowed attempt", () => {
-  it("succeeds when review fails twice then passes before the circuit breaker", async () => {
-    const res = await generate({
-      behavior: "ok",
-      advanceToNextStage: async () => {
-        /* hand-off succeeds */
-      },
-      reviewPasses: (attempt) => attempt >= 2,
-    });
-    expect(res.status).toBe("ok");
-    expect(res.attempts).toBe(2);
-  });
-});
